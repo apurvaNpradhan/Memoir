@@ -26,7 +26,13 @@ export const entryRouter = router({
 			const endDateStr = format(endDate, "yyyy-MM-dd");
 
 			const entries = await ctx.db
-				.select()
+				.select({
+					id: entry.id,
+					title: entry.title,
+					entryDate: entry.entryDate,
+					createdAt: entry.createdAt,
+					updatedAt: entry.updatedAt,
+				})
 				.from(entry)
 				.where(
 					and(

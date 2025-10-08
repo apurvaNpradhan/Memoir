@@ -14,7 +14,10 @@ import { Route as protectedRouteRouteImport } from './routes/(protected)/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthSignUpIndexRouteImport } from './routes/_auth/sign-up/index'
 import { Route as AuthSignInIndexRouteImport } from './routes/_auth/sign-in/index'
+import { Route as protectedJournalIndexRouteImport } from './routes/(protected)/journal/index'
 import { Route as protectedDashboardIndexRouteImport } from './routes/(protected)/dashboard/index'
+import { Route as protectedCalendarIndexRouteImport } from './routes/(protected)/calendar/index'
+import { Route as protectedJournalDateRouteImport } from './routes/(protected)/journal/$date'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
@@ -39,21 +42,42 @@ const AuthSignInIndexRoute = AuthSignInIndexRouteImport.update({
   path: '/sign-in/',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const protectedJournalIndexRoute = protectedJournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => protectedRouteRoute,
+} as any)
 const protectedDashboardIndexRoute = protectedDashboardIndexRouteImport.update({
   id: '/dashboard/',
   path: '/dashboard/',
   getParentRoute: () => protectedRouteRoute,
 } as any)
+const protectedCalendarIndexRoute = protectedCalendarIndexRouteImport.update({
+  id: '/calendar/',
+  path: '/calendar/',
+  getParentRoute: () => protectedRouteRoute,
+} as any)
+const protectedJournalDateRoute = protectedJournalDateRouteImport.update({
+  id: '/journal/$date',
+  path: '/journal/$date',
+  getParentRoute: () => protectedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof protectedRouteRouteWithChildren
+  '/journal/$date': typeof protectedJournalDateRoute
+  '/calendar': typeof protectedCalendarIndexRoute
   '/dashboard': typeof protectedDashboardIndexRoute
+  '/journal': typeof protectedJournalIndexRoute
   '/sign-in': typeof AuthSignInIndexRoute
   '/sign-up': typeof AuthSignUpIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof protectedRouteRouteWithChildren
+  '/journal/$date': typeof protectedJournalDateRoute
+  '/calendar': typeof protectedCalendarIndexRoute
   '/dashboard': typeof protectedDashboardIndexRoute
+  '/journal': typeof protectedJournalIndexRoute
   '/sign-in': typeof AuthSignInIndexRoute
   '/sign-up': typeof AuthSignUpIndexRoute
 }
@@ -62,21 +86,41 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/(protected)': typeof protectedRouteRouteWithChildren
   '/_auth': typeof AuthRouteRouteWithChildren
+  '/(protected)/journal/$date': typeof protectedJournalDateRoute
+  '/(protected)/calendar/': typeof protectedCalendarIndexRoute
   '/(protected)/dashboard/': typeof protectedDashboardIndexRoute
+  '/(protected)/journal/': typeof protectedJournalIndexRoute
   '/_auth/sign-in/': typeof AuthSignInIndexRoute
   '/_auth/sign-up/': typeof AuthSignUpIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/sign-in' | '/sign-up'
+  fullPaths:
+    | '/'
+    | '/journal/$date'
+    | '/calendar'
+    | '/dashboard'
+    | '/journal'
+    | '/sign-in'
+    | '/sign-up'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/sign-in' | '/sign-up'
+  to:
+    | '/'
+    | '/journal/$date'
+    | '/calendar'
+    | '/dashboard'
+    | '/journal'
+    | '/sign-in'
+    | '/sign-up'
   id:
     | '__root__'
     | '/'
     | '/(protected)'
     | '/_auth'
+    | '/(protected)/journal/$date'
+    | '/(protected)/calendar/'
     | '/(protected)/dashboard/'
+    | '/(protected)/journal/'
     | '/_auth/sign-in/'
     | '/_auth/sign-up/'
   fileRoutesById: FileRoutesById
@@ -124,6 +168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignInIndexRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/(protected)/journal/': {
+      id: '/(protected)/journal/'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof protectedJournalIndexRouteImport
+      parentRoute: typeof protectedRouteRoute
+    }
     '/(protected)/dashboard/': {
       id: '/(protected)/dashboard/'
       path: '/dashboard'
@@ -131,15 +182,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof protectedDashboardIndexRouteImport
       parentRoute: typeof protectedRouteRoute
     }
+    '/(protected)/calendar/': {
+      id: '/(protected)/calendar/'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof protectedCalendarIndexRouteImport
+      parentRoute: typeof protectedRouteRoute
+    }
+    '/(protected)/journal/$date': {
+      id: '/(protected)/journal/$date'
+      path: '/journal/$date'
+      fullPath: '/journal/$date'
+      preLoaderRoute: typeof protectedJournalDateRouteImport
+      parentRoute: typeof protectedRouteRoute
+    }
   }
 }
 
 interface protectedRouteRouteChildren {
+  protectedJournalDateRoute: typeof protectedJournalDateRoute
+  protectedCalendarIndexRoute: typeof protectedCalendarIndexRoute
   protectedDashboardIndexRoute: typeof protectedDashboardIndexRoute
+  protectedJournalIndexRoute: typeof protectedJournalIndexRoute
 }
 
 const protectedRouteRouteChildren: protectedRouteRouteChildren = {
+  protectedJournalDateRoute: protectedJournalDateRoute,
+  protectedCalendarIndexRoute: protectedCalendarIndexRoute,
   protectedDashboardIndexRoute: protectedDashboardIndexRoute,
+  protectedJournalIndexRoute: protectedJournalIndexRoute,
 }
 
 const protectedRouteRouteWithChildren = protectedRouteRoute._addFileChildren(

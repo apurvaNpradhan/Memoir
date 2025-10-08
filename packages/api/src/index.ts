@@ -1,3 +1,4 @@
+import { schema } from "@memoir/db";
 import { initTRPC, TRPCError } from "@trpc/server";
 import type { Context } from "./context";
 
@@ -23,3 +24,5 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
 		},
 	});
 });
+
+export { schema };

@@ -34,8 +34,8 @@ export const entry = pgTable("entry", {
 	userId: uuid("user_id")
 		.notNull()
 		.references(() => user.id, { onDelete: "cascade" }),
-	title: varchar("title").notNull(),
-	content: jsonb("content").$type().notNull(),
+	title: varchar("title"),
+	content: jsonb("content").$type(),
 	entryDate: date("entry_date").notNull(),
 	createdAt: timestamp("created_at", {
 		mode: "string",
@@ -58,6 +58,7 @@ export type EntrySchema = z.infer<typeof EntrySchema>;
 export const EntryInsertSchema = createInsertSchema(entry, {}).omit({
 	id: true,
 	userId: true,
+	content: true,
 	createdAt: true,
 	updatedAt: true,
 });

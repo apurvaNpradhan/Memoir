@@ -30,7 +30,10 @@ export function NavMain({
 								<span>{item.title}</span>
 							</Link>
 						) : (
-							<span className="hover:cursor-pointer">{item.title}</span>
+							<div>
+								<item.icon className="text-muted-foreground" />
+								<span className="hover:cursor-pointer">{item.title}</span>
+							</div>
 						)}
 					</SidebarMenuButton>
 				</SidebarMenuItem>

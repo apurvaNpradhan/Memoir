@@ -1,4 +1,10 @@
-import { MdCalendarToday, MdHome, MdSettings } from "react-icons/md";
+import {
+	MdCalendarMonth,
+	MdCalendarToday,
+	MdDashboard,
+	MdOutlineSearch,
+	MdSettings,
+} from "react-icons/md";
 import {
 	Sidebar,
 	SidebarContent,
@@ -24,9 +30,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 	const data = {
 		navMain: [
-			// { title: "Search", url: "#", icon: MdOutlineSearch },
-			{ title: "Home", url: "/home", icon: MdHome, isActive: true },
-			{ title: "Journals", url: "/journals", icon: MdCalendarToday },
+			{ title: "Search", url: "#", icon: MdOutlineSearch },
+			{
+				title: "Dashboard",
+				url: "/dashboard",
+				icon: MdDashboard,
+				isActive: true,
+			},
+			{ title: "Journal", url: "/journal", icon: MdCalendarToday },
+			{ title: "Calendar", url: "/calendar", icon: MdCalendarMonth },
 		],
 		navSecondary: [],
 	};

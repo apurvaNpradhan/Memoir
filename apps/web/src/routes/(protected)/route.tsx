@@ -5,10 +5,18 @@ import { authClient } from "@/lib/auth-client";
 export const Route = createFileRoute("/(protected)")({
 	component: RouteComponent,
 	loader: async ({ context }) => {
+		// const year = new Date().getFullYear();
+		// const month = new Date().getMonth();
 		const [protectedData] = await Promise.all([
 			context.queryClient.ensureQueryData(
 				context.trpc.privateData.queryOptions(),
 			),
+			// context.queryClient.ensureQueryData(
+			//    context.trpc.entry.getEntriesByMonth.queryOptions({
+			//       year,
+			//       month,
+			//    })
+			// ),
 		]);
 
 		return {
