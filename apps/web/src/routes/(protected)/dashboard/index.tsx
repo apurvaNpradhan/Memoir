@@ -1,9 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import MainLayout from "@/components/layout/main-layout";
 import { useTRPC } from "@/utils/trpc";
 
-export const Route = createFileRoute("/dashboard/")({
+export const Route = createFileRoute("/(protected)/dashboard/")({
 	component: RouteComponent,
 	// beforeLoad: async () => {
 	//    const session = await authClient.getSession();
@@ -19,12 +18,13 @@ export const Route = createFileRoute("/dashboard/")({
 
 function RouteComponent() {
 	const trpc = useTRPC();
-	const privateData = useQuery(trpc.privateData.queryOptions());
+	// const privateData = useQuery(trpc.privateData.queryOptions());
+	const privateData = useLoaderData({ from: "/(protected)" });
 
 	return (
 		<MainLayout header={<Header />}>
 			<h1>Dashboard</h1>
-			<p>API: {privateData.data?.message}</p>
+			<p>API: {privateData.protectedData?.message}</p>
 		</MainLayout>
 	);
 }

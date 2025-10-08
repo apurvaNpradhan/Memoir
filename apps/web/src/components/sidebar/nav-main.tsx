@@ -24,10 +24,14 @@ export function NavMain({
 						isActive={item.url ? isActive(item.url) : item.isActive}
 						onClick={item.Action}
 					>
-						<Link to={item.url}>
-							<item.icon className="text-muted-foreground" />
-							<span>{item.title}</span>
-						</Link>
+						{item.url ? (
+							<Link to={item.url}>
+								<item.icon className="text-muted-foreground" />
+								<span>{item.title}</span>
+							</Link>
+						) : (
+							<span className="hover:cursor-pointer">{item.title}</span>
+						)}
 					</SidebarMenuButton>
 				</SidebarMenuItem>
 			))}

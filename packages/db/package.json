@@ -30,6 +30,7 @@
 		"@neondatabase/serverless": "^1.0.1",
 		"dotenv": "catalog:",
 		"drizzle-orm": "^0.44.2",
+		"drizzle-zod": "^0.8.3",
 		"uuidv7": "^1.0.2",
 		"ws": "^8.18.3",
 		"zod": "catalog:"

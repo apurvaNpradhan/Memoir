@@ -1,6 +1,7 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import type { Context } from "./context";
 
+export * from "./routers/index";
 export const t = initTRPC.context<Context>().create();
 
 export const router = t.router;
