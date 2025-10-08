@@ -214,7 +214,7 @@ importers:
         version: 5.8.3
       wrangler:
         specifier: ^4.40.3
-        version: 4.42.1
+        version: 4.42.1(@cloudflare/workers-types@4.20251008.0)
 
   apps/web:
     dependencies:
@@ -299,7 +299,7 @@ importers:
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^1.13.8
-        version: 1.13.11(vite@7.1.9(@types/node@22.18.8)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.0)(tsx@4.20.6)(yaml@2.8.1))(workerd@1.20251004.0)(wrangler@4.42.1)
+        version: 1.13.11(vite@7.1.9(@types/node@22.18.8)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.0)(tsx@4.20.6)(yaml@2.8.1))(workerd@1.20251004.0)(wrangler@4.42.1(@cloudflare/workers-types@4.20251008.0))
       '@tanstack/react-query-devtools':
         specifier: ^5.85.5
         version: 5.90.2(@tanstack/react-query@5.90.2(react@19.1.0))(react@19.1.0)
@@ -335,7 +335,7 @@ importers:
         version: 5.1.0
       wrangler:
         specifier: ^4.40.3
-        version: 4.42.1
+        version: 4.42.1(@cloudflare/workers-types@4.20251008.0)
 
   packages/api:
     dependencies:
@@ -382,10 +382,16 @@ importers:
       typescript:
         specifier: ^5
         version: 5.8.3
+      uuidv7:
+        specifier: ^1.0.2
+        version: 1.0.2
       zod:
         specifier: 'catalog:'
         version: 4.1.12
     devDependencies:
+      '@cloudflare/workers-types':
+        specifier: ^4.20251008.0
+        version: 4.20251008.0
       tsdown:
         specifier: 'catalog:'
         version: 0.15.6(typescript@5.8.3)
@@ -400,10 +406,13 @@ importers:
         version: 17.2.3
       drizzle-orm:
         specifier: ^0.44.2
-        version: 0.44.6(@neondatabase/serverless@1.0.2)(@types/pg@8.15.5)(kysely@0.28.7)
+        version: 0.44.6(@cloudflare/workers-types@4.20251008.0)(@neondatabase/serverless@1.0.2)(@types/pg@8.15.5)(kysely@0.28.7)
       typescript:
         specifier: ^5
         version: 5.8.3
+      uuidv7:
+        specifier: ^1.0.2
+        version: 1.0.2
       ws:
         specifier: ^8.18.3
         version: 8.18.3
@@ -1065,6 +1074,9 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
+
+  '@cloudflare/workers-types@4.20251008.0':
+    resolution: {integrity: sha512-dZLkO4PbCL0qcCSKzuW7KE4GYe49lI12LCfQ5y9XeSwgYBoAUbwH4gmJ6A0qUIURiTJTkGkRkhVPqpq2XNgYRA==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -6578,6 +6590,10 @@ packages:
     resolution: {integrity: sha512-DPSke0pXhTZgoF/d+WSt2QaKMCFSfx7QegxEWT+JOuHF5aWrKEn0G+ztjuJg/gG8/ItK+rbPCD/yNv8yyih6Cg==}
     hasBin: true
 
+  uuidv7@1.0.2:
+    resolution: {integrity: sha512-8JQkH4ooXnm1JCIhqTMbtmdnYEn6oKukBxHn1Ic9878jMkL7daTI7anTExfY18VRCX7tcdn5quzvCb6EWrR8PA==}
+    hasBin: true
+
   validate-npm-package-name@5.0.1:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
@@ -7566,7 +7582,7 @@ snapshots:
     optionalDependencies:
       workerd: 1.20251004.0
 
-  '@cloudflare/vite-plugin@1.13.11(vite@7.1.9(@types/node@22.18.8)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.0)(tsx@4.20.6)(yaml@2.8.1))(workerd@1.20251004.0)(wrangler@4.42.1)':
+  '@cloudflare/vite-plugin@1.13.11(vite@7.1.9(@types/node@22.18.8)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.0)(tsx@4.20.6)(yaml@2.8.1))(workerd@1.20251004.0)(wrangler@4.42.1(@cloudflare/workers-types@4.20251008.0))':
     dependencies:
       '@cloudflare/unenv-preset': 2.7.7(unenv@2.0.0-rc.21)(workerd@1.20251004.0)
       '@remix-run/node-fetch-server': 0.8.1
@@ -7576,7 +7592,7 @@ snapshots:
       tinyglobby: 0.2.15
       unenv: 2.0.0-rc.21
       vite: 7.1.9(@types/node@22.18.8)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.0)(tsx@4.20.6)(yaml@2.8.1)
-      wrangler: 4.42.1
+      wrangler: 4.42.1(@cloudflare/workers-types@4.20251008.0)
       ws: 8.18.0
     transitivePeerDependencies:
       - bufferutil
@@ -7597,6 +7613,8 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20251004.0':
     optional: true
+
+  '@cloudflare/workers-types@4.20251008.0': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -10944,8 +10962,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  drizzle-orm@0.44.6(@neondatabase/serverless@1.0.2)(@types/pg@8.15.5)(kysely@0.28.7):
+  drizzle-orm@0.44.6(@cloudflare/workers-types@4.20251008.0)(@neondatabase/serverless@1.0.2)(@types/pg@8.15.5)(kysely@0.28.7):
     optionalDependencies:
+      '@cloudflare/workers-types': 4.20251008.0
       '@neondatabase/serverless': 1.0.2
       '@types/pg': 8.15.5
       kysely: 0.28.7
@@ -13720,6 +13739,8 @@ snapshots:
 
   uuid@7.0.3: {}
 
+  uuidv7@1.0.2: {}
+
   validate-npm-package-name@5.0.1: {}
 
   vary@1.1.2: {}
@@ -13852,7 +13873,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20251004.0
       '@cloudflare/workerd-windows-64': 1.20251004.0
 
-  wrangler@4.42.1:
+  wrangler@4.42.1(@cloudflare/workers-types@4.20251008.0):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.4.0
       '@cloudflare/unenv-preset': 2.7.7(unenv@2.0.0-rc.21)(workerd@1.20251004.0)
@@ -13863,6 +13884,7 @@ snapshots:
       unenv: 2.0.0-rc.21
       workerd: 1.20251004.0
     optionalDependencies:
+      '@cloudflare/workers-types': 4.20251008.0
       fsevents: 2.3.3
     transitivePeerDependencies:
       - bufferutil
