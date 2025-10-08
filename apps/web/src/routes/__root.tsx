@@ -1,22 +1,32 @@
-import { Toaster } from "@/components/ui/sonner";
-
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
+import type { AppRouter } from "@memoir/api";
+import type { QueryClient } from "@tanstack/react-query";
 import {
+	ClientOnly,
+	createRootRouteWithContext,
 	HeadContent,
 	Outlet,
 	Scripts,
-	createRootRouteWithContext,
-	useRouterState,
 } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import Header from "../components/header";
-import appCss from "../index.css?url";
-import type { QueryClient } from "@tanstack/react-query";
-import Loader from "@/components/loader";
-
 import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
-import type { AppRouter } from "@memoir/api/routers/index";
+import React from "react";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
+import appCss from "../index.css?url";
+
+const TanStackRouterDevtools = import.meta.env.PROD
+	? () => null
+	: React.lazy(() =>
+			import("@tanstack/react-router-devtools").then((res) => ({
+				default: res.TanStackRouterDevtools,
+			})),
+		);
+const TanStackQueryDevtools = import.meta.env.PROD
+	? () => null
+	: React.lazy(() =>
+			import("@tanstack/react-query-devtools").then((res) => ({
+				default: res.ReactQueryDevtools,
+			})),
+		);
 export interface RouterAppContext {
 	trpc: TRPCOptionsProxy<AppRouter>;
 	queryClient: QueryClient;
@@ -38,6 +48,10 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 		],
 		links: [
 			{
+				rel: "icon",
+				href: "/favicon.ico",
+			},
+			{
 				rel: "stylesheet",
 				href: appCss,
 			},
@@ -48,20 +62,27 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 });
 
 function RootDocument() {
-	const isFetching = useRouterState({ select: (s) => s.isLoading });
 	return (
-		<html lang="en" className="dark">
+		<html lang="en" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<div className="grid h-svh grid-rows-[auto_1fr]">
-					<Header />
-					{isFetching ? <Loader /> : <Outlet />}
-				</div>
-				<Toaster richColors />
-				<TanStackRouterDevtools position="bottom-left" />
-				<ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="system"
+					enableSystem
+					disableTransitionOnChange
+				>
+					<Outlet />
+					<Toaster richColors />
+				</ThemeProvider>
+				<ClientOnly>
+					<React.Suspense>
+						<TanStackRouterDevtools position="bottom-left" />
+						<TanStackQueryDevtools buttonPosition="bottom-right" />
+					</React.Suspense>
+				</ClientOnly>
 				<Scripts />
 			</body>
 		</html>
